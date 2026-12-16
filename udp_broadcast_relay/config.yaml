@@ -1,0 +1,27 @@
+name: "UDP Broadcast Relay"
+description: "Videresender UDP-broadcasts mellem VLANs (fx LIFX discovery på port 56700)"
+version: "1.0.0"
+slug: "udp_broadcast_relay"
+url: "https://github.com/udp-redux/udp-broadcast-relay-redux"
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: services
+boot: auto
+host_network: true
+privileged:
+  - NET_RAW
+  - NET_ADMIN
+options:
+  port: 56700
+  interfaces:
+    - "end0"
+    - "end0.60"
+  debug: false
+schema:
+  port: "port"
+  interfaces:
+    - "str"
+  debug: "bool"
